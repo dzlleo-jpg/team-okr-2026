@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Data files (contain team OKR content, not for public)
+data/current-okr.json
+data/current-okr.js
+data/*.xlsx
+
+# Netlify local state
+.netlify/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

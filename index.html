@@ -1,356 +1,187 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<meta name="robots" content="noindex,nofollow">
-<meta name="googlebot" content="noindex,nofollow">
-<title>2026 团队重点工作</title>
-<style>
-:root{
-  --bg:#fff;--fg:#1d1d1f;--gray1:#f5f5f7;--gray2:#e8e8ed;--gray3:#d2d2d7;--gray4:#86868b;--gray5:#6e6e73;
-  --blue:#0071e3;--red:#ff3b30;--green:#34c759;--orange:#ff9500;
-  --radius:10px;--radius-sm:6px;
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:var(--font);background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>团队 OKR 工作台</title>
+  <style>
+    :root {
+      --bg: #f7f6f1;
+      --ink: #202124;
+      --muted: #686d73;
+      --line: #d9d4c8;
+      --panel: #fffefa;
+      --soft: #ece7dc;
+      --blue: #235e9d;
+      --green: #147755;
+      --shadow: 0 18px 48px rgba(34, 33, 28, .08);
+    }
 
-.app{max-width:1280px;margin:0 auto;padding:36px 48px}
+    * { box-sizing: border-box; }
 
-/* header */
-header{padding-bottom:16px;margin-bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--gray2)}
-h1{font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--fg)}
-.hr{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--gray4)}
-.hr button{font-size:12px;padding:5px 14px;border:none;background:var(--gray1);border-radius:var(--radius-sm);cursor:pointer;color:var(--gray5);font-family:var(--font);transition:all .2s}
-.hr button:hover{background:var(--gray2);color:var(--fg)}
-.sd{width:7px;height:7px;border-radius:50%;background:var(--gray3);transition:background .3s;flex-shrink:0}
-.sd.saving{background:var(--orange)}.sd.saved{background:var(--green)}
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: linear-gradient(180deg, #fffdf8 0, var(--bg) 260px);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
 
-/* week nav */
-.wn{display:flex;align-items:center;gap:0;margin-bottom:28px;font-size:13px}
-.ar{width:32px;height:32px;border:none;background:var(--gray1);border-radius:var(--radius-sm);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--gray4);font-family:var(--font);padding:0;transition:all .2s}
-.ar:hover{background:var(--gray2);color:var(--fg)}.ar.off{opacity:.25;pointer-events:none}
-.wl{padding:0 16px;font-weight:600;min-width:180px;text-align:center;font-size:14px}
-.ws{font-size:12px;color:var(--gray4);font-weight:400;margin-left:8px;background:var(--gray1);padding:2px 8px;border-radius:4px}
+    main {
+      width: min(1040px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 40px 0 54px;
+    }
 
-/* objective */
-.ob{margin-bottom:44px}
-.oh{display:flex;align-items:center;gap:10px;padding:6px 0;margin-bottom:4px}
-.oh:hover .og{opacity:.5}.oh:hover .od{opacity:1}
-.og{opacity:0;cursor:grab;font-size:16px;color:var(--gray3);user-select:none;transition:opacity .2s;width:20px;text-align:center;flex-shrink:0}
-.og:hover{color:var(--gray5)}
-.og:active{cursor:grabbing}
-.on{font-size:40px;font-weight:700;color:var(--gray2);line-height:1;min-width:50px;flex-shrink:0;letter-spacing:-.02em}
-.oa{font-size:17px;font-weight:600;color:var(--gray3);white-space:nowrap;margin-left:auto;flex-shrink:0}
-.od{opacity:0;transition:all .2s;font-size:18px;color:var(--gray3);cursor:pointer;border:none;background:none;padding:4px 8px;border-radius:var(--radius-sm)}
-.od:hover{color:var(--red);background:rgba(255,59,48,.08)}
+    header {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
 
-/* inputs */
-.ei{border:none;background:transparent;width:100%;padding:5px 0;outline:none;font-family:var(--font);color:var(--fg);transition:all .2s;border-bottom:1.5px solid transparent;border-radius:0}
-.ei:focus{border-bottom-color:var(--blue)}
-.ei:hover:not(:focus){border-bottom-color:var(--gray2)}
-.ei.t{font-size:17px;font-weight:600;letter-spacing:-.01em}
-.ei.kn{font-size:15px;font-weight:500}
-.ei.ow{font-size:12px;color:var(--gray4);width:auto;max-width:180px}
-.ei.ow::placeholder{color:var(--gray3)}.ei.ow:focus{color:var(--fg)}
-.ei.st{font-size:11px;color:var(--gray4);text-align:right;width:100%}
-.ta{border:none;background:transparent;width:100%;padding:6px 10px;outline:none;font-family:var(--font);color:var(--gray5);font-size:13px;line-height:1.65;resize:none;overflow:hidden;border-left:2px solid transparent;border-radius:0;transition:all .2s}
-.ta:focus{border-left-color:var(--blue);background:var(--gray1);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
-.ta:hover:not(:focus){background:var(--gray1);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
-.ta.lw{color:#b0b0b5;font-style:italic;border-left-color:var(--gray2)}
-.ta.lw:focus{border-left-color:var(--gray3);background:var(--gray1);color:var(--gray5);font-style:normal}
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.05;
+    }
 
-/* kr list */
-.kl{margin-left:80px}
-.kr{border-top:1px solid var(--gray1);padding:16px 0;display:grid;grid-template-columns:1fr 140px;gap:12px;align-items:start;position:relative;transition:background .15s;border-radius:var(--radius-sm)}
-.kr:hover{background:rgba(0,0,0,.01)}
-.kr:hover .kg{opacity:.4}.kr:hover .km{opacity:1}
-.kg{opacity:0;cursor:grab;font-size:12px;color:var(--gray3);user-select:none;transition:opacity .2s;position:absolute;left:-24px;top:20px}
-.kg:hover{color:var(--gray5)}.kg:active{cursor:grabbing}
-.km{opacity:0;transition:all .2s;position:absolute;right:-28px;top:18px}
-.km button{border:none;background:none;cursor:pointer;font-size:15px;color:var(--gray3);padding:2px 6px;border-radius:var(--radius-sm);transition:all .15s}
-.km button:hover{color:var(--red);background:rgba(255,59,48,.08)}
-.kh{display:flex;align-items:center;gap:10px}
-.pl{font-size:11px;color:var(--gray3);margin-top:8px;letter-spacing:.02em;text-transform:uppercase;font-weight:500}
+    .lead {
+      max-width: 760px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
 
-/* progress */
-.pc{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-.pp{display:flex;align-items:center}
-.pb{width:26px;height:26px;border:1px solid var(--gray2);background:var(--bg);font-size:14px;cursor:pointer;color:var(--gray3);display:flex;align-items:center;justify-content:center;font-family:var(--font);transition:all .15s;padding:0}
-.pb:hover{border-color:var(--fg);color:var(--fg);background:var(--gray1)}
-.pb:active{background:var(--gray2)}
-.pv{font-size:20px;font-weight:700;min-width:42px;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.pu{font-size:11px;color:var(--gray3);margin-left:2px}
-.br{width:100%;height:4px;background:var(--gray1);position:relative;border-radius:2px;overflow:hidden}
-.bf{height:100%;background:var(--fg);transition:width .3s;border-radius:2px}
-.bp{position:absolute;top:0;height:100%;border-right:2px dashed var(--gray3)}
-.dt{font-size:11px;font-weight:600}.dt.u{color:var(--green)}.dt.d{color:var(--red)}.dt.z{color:var(--gray3)}
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
 
-/* buttons */
-.ab{font-size:12px;padding:6px 14px;border:1px dashed var(--gray2);background:var(--bg);color:var(--gray4);cursor:pointer;transition:all .2s;font-family:var(--font);border-radius:var(--radius-sm)}
-.ab:hover{border-color:var(--gray5);color:var(--fg);background:var(--gray1)}
-.dv{border:none;border-top:1px solid var(--gray2);margin:0 0 40px}
+    .card {
+      min-height: 230px;
+      display: grid;
+      align-content: space-between;
+      gap: 20px;
+      padding: 22px;
+      color: inherit;
+      text-decoration: none;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      transition: transform .18s ease, border-color .18s ease;
+    }
 
-/* drawer */
-.do{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:1000;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-.dr{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:92vw;background:var(--bg);z-index:1001;box-shadow:-8px 0 30px rgba(0,0,0,.1);overflow-y:auto;padding:32px 28px;border-radius:var(--radius) 0 0 var(--radius)}
-.dr h2{font-size:17px;font-weight:700;margin-bottom:24px;letter-spacing:-.01em}
-.dc{position:absolute;top:16px;right:20px;font-size:22px;cursor:pointer;background:none;border:none;color:var(--gray4);width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:all .15s}
-.dc:hover{background:var(--gray1);color:var(--fg)}
-.hw{border-top:1px solid var(--gray1);padding:16px 0}
-.hd{font-size:12px;font-weight:600;color:var(--gray4)}
-.hp{font-size:15px;font-weight:700}
-.ht{font-size:13px;color:var(--gray5);margin-top:6px;line-height:1.6}
-.hs{font-size:11px;color:var(--gray4)}
-.hl{font-size:11px;color:var(--gray4);cursor:pointer;border:none;background:none;font-family:var(--font);padding:2px 0;margin-top:4px;transition:color .15s}
-.hl:hover{color:var(--blue)}
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: #bdb6a8;
+    }
 
-/* drag */
-.dragging{opacity:.3}
-.drag-over{box-shadow:inset 0 2px 0 var(--blue)}
+    .card small {
+      width: fit-content;
+      padding: 5px 9px;
+      color: var(--blue);
+      background: rgba(35, 94, 157, .1);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 760;
+    }
 
-.ft{font-size:11px;color:var(--gray3);margin-top:40px;padding-top:14px;border-top:1px solid var(--gray1)}
-.err{text-align:center;padding:60px 20px;color:var(--red);font-size:14px}
-.loading{text-align:center;padding-top:80px;color:var(--gray4);font-size:14px}
+    .card h2 {
+      margin: 12px 0 8px;
+      font-size: 25px;
+      line-height: 1.2;
+    }
 
-@media(max-width:768px){
-  .app{padding:24px 20px}
-  .kl{margin-left:0}
-  .kr{grid-template-columns:1fr 110px}
-  .dr{width:100vw;border-radius:0}
-  .oh .og,.kr .kg{display:none}
-}
-</style>
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .arrow {
+      color: var(--green);
+      font-weight: 760;
+      font-size: 14px;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .meta div {
+      padding: 14px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+    }
+
+    .meta b {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 20px;
+    }
+
+    .meta span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    footer {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 760px) {
+      .cards,
+      .meta {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-<div id="root"><div class="app loading">Loading...</div></div>
+  <main>
+    <header>
+      <h1>团队 OKR 工作台</h1>
+      <p class="lead">整合版项目：保留原来的周报协作编辑工具，同时加入面向高层汇报的年度路线图。当前数据已保存为本地快照，后续可直接部署到静态服务器。</p>
+    </header>
 
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    <section class="cards">
+      <a class="card" href="./tracker.html">
+        <div>
+          <small>周报编辑</small>
+          <h2>OKR 周报追踪工具</h2>
+          <p>原 Claude Code 项目，支持每周版本、关键任务编辑、进度对比、Firebase 实时保存和多人协作。</p>
+        </div>
+        <span class="arrow">打开 tracker.html</span>
+      </a>
 
-<script>
-// ═══════════════════════════════════════
-//   填入你的 Firebase 配置
-// ═══════════════════════════════════════
-var firebaseConfig = {
-    apiKey: "AIzaSyCzQ81s_xCVQzhGrKKspjqaxIDlujvbmKc",
-    authDomain: "family-sync-app-b3d51.firebaseapp.com",
-    databaseURL: "https://family-sync-app-b3d51-default-rtdb.firebaseio.com",
-    projectId: "family-sync-app-b3d51",
-    storageBucket: "family-sync-app-b3d51.firebasestorage.app",
-    messagingSenderId: "545912389388",
-    appId: "1:545912389388:web:95de71d8248310b8821329"
-};
-// ═══════════════════════════════════════
+      <a class="card" href="./executive-roadmap.html">
+        <div>
+          <small>高层汇报</small>
+          <h2>年度项目路线图</h2>
+          <p>本次新做的高层视图：按大项目分组，组内每个固定子项目单独成行，展示 3-5 月演进和后续关注。</p>
+        </div>
+        <span class="arrow">打开 executive-roadmap.html</span>
+      </a>
+    </section>
 
-firebase.initializeApp(firebaseConfig);
-var db = firebase.database();
+    <section class="meta">
+      <div><b>W11-W21</b><span>当前保存的数据覆盖 2026-03-09 到 2026-05-18。</span></div>
+      <div><b>8 个项目</b><span>按 O1-O8 合并项目口径，避免历史命名变化造成拆分。</span></div>
+      <div><b>本地快照</b><span>数据保存在 data/current-okr.json 和原始 Excel 文件中。</span></div>
+    </section>
 
-function uid(){return Math.random().toString(36).slice(2,9)}
-function fmt(d){var t=new Date(d);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
-function mondayOf(d){var t=new Date(d);t.setDate(t.getDate()-((t.getDay()+6)%7));t.setHours(0,0,0,0);return t}
-function wkLabel(mon){var m=new Date(mon),j=new Date(m.getFullYear(),0,1),w=Math.ceil(((m-j)/864e5+j.getDay())/7);return 'W'+w+' ('+fmt(m)+')'}
-function thisMon(){return fmt(mondayOf(new Date()))}
-function moveItem(a,f,t){var r=a.slice();var x=r.splice(f,1)[0];r.splice(t,0,x);return r}
-function ah(el){if(!el)return;el.style.height='0';el.style.height=el.scrollHeight+'px'}
-function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-
-// Enter key blurs input/textarea
-function ek(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();e.target.blur()}}
-
-// Firebase array fix
-function fixArr(v){
-  if(!v)return[];if(Array.isArray(v))return v;
-  if(typeof v==='object'){var ks=Object.keys(v);if(ks.every(function(k){return!isNaN(k)}))return ks.sort(function(a,b){return+a-+b}).map(function(k){return v[k]})}
-  return[v];
-}
-function fixWeekData(wd){
-  if(!wd)return null;wd.struct=fixArr(wd.struct);
-  wd.struct.forEach(function(obj){obj.krIds=fixArr(obj.krIds)});
-  if(!wd.krs)wd.krs={};return wd;
-}
-
-var debounceTimers={};
-function deb(k,fn,ms){clearTimeout(debounceTimers[k]);debounceTimers[k]=setTimeout(fn,ms||800)}
-function fbGet(path){return db.ref(path).once('value').then(function(s){return s.val()})}
-function fbSet(path,val){return db.ref(path).set(val)}
-
-var S={meta:null,wi:-1,wd:null,prev:{},loading:true,ss:'idle',drawer:null};
-
-// ── seed ──
-function makeSeed(){
-  var krs1={
-    k1a:{id:'k1a',title:'\u667a\u6167\u4ea4\u4e92\u8303\u5f0f\u521b\u65b0\uff0cAPP NSS\u63d0\u53875\u5206',owner:'\u5353\u946b/\u5218\u7430',pct:40,status:'\u65b9\u6848\u8f93\u51fa\u4e2d',thisWeek:'\u5b89\u88c5\u5546\u667a\u6167\u5f00\u5c40\u65b9\u6848\u6392\u67e5\u4e2d\u3002',lastWeek:''},
-    k1b:{id:'k1b',title:'\u5b89\u88c5\u5546\u5f00\u5c40\u5347\u7ea7\uff0c\u914d\u7f6e\u6b65\u9aa4\u51cf\u5c1150%',owner:'\u5353\u946b/\u5218\u7430',pct:50,status:'330\u4ea4\u4ed8\u4e2d',thisWeek:'VOC\u6539\u8fdb\u542f\u52a8\uff0c\u53cd\u9988\u6c47\u603b\u4e2d\u3002',lastWeek:''},
-    k1c:{id:'k1c',title:'\u4e1a\u4e3b\u80fd\u91cf\u7ba1\u7406\u521b\u65b0\uff08\u60c5\u666f\u5361\u7247/\u8c03\u5ea6\uff09',owner:'\u68a6\u79cb/\u5353\u946b',pct:35,status:'\u8bbe\u8ba1\u4e2d',thisWeek:'AI\u5149\u50a8\u5145\u70ed\u6dfb\u52a0\u60c5\u666f\u5361\u7247\u3002',lastWeek:''},
-    k1d:{id:'k1d',title:'\u8f6f\u786c\u878d\u5408\u521b\u65b0\uff08\u5b6a\u751f/\u706f\u8bed\uff09',owner:'\u654f\u4e1e/\u5353\u946b',pct:25,status:'\u65b9\u5411\u5df2\u5b9a',thisWeek:'\u706f\u8bed/icon\u6295\u5165ID\u843d\u5730\u3002',lastWeek:''},
-    k2a:{id:'k2a',title:'\u5065\u5eb7\u536b\u58eb\uff0c\u22653\u6d77\u5916\u5c40\u70b9\u843d\u5730',owner:'\u9648\u598d',pct:35,status:'\u65b9\u6848\u4fee\u6539\u4e2d',thisWeek:'\u5149\u4f0f\u536b\u58eb\u65b9\u6848\u4fee\u6539\u4e2d\u3002',lastWeek:''},
-    k2b:{id:'k2b',title:'\u5149\u98ce\u50a8\u80fd\u91cf\u7ba1\u7406\uff0c\u6ee1\u610f\u5ea680\u5206',owner:'\u6db5\u84c9',pct:40,status:'\u5f85\u8bc4\u5ba1',thisWeek:'\u5408\u4e00\u8c03\u5ea6\u65b9\u6848\u4fee\u6539\u4e2d\u3002',lastWeek:''},
-    k2c:{id:'k2c',title:'\u4e0b\u4e00\u4ee3\u8fd0\u7ef4\u6982\u5ff5\uff0c\u22655\u5bb6\u5ba2\u6237\u53cd\u9988',owner:'\u9648\u598d/\u6db5\u84c9',pct:30,status:'\u65c5\u7a0b\u68b3\u7406\u4e2d',thisWeek:'AS-IS/TO-BE\u5bf9\u6bd4\u4e2d\u3002',lastWeek:''},
-    k2d:{id:'k2d',title:'SPMS\u89c6\u89c9\u5347\u7ea7',owner:'\u9648\u598d/\u9ad8\u81ea\u660e',pct:30,status:'\u98ce\u683c\u63a2\u7d22\u4e2d',thisWeek:'\u98ce\u683c\u68b3\u7406\u4e2d\u3002',lastWeek:''},
-    k3a:{id:'k3a',title:'AI\u6545\u969c\u8bca\u65ad\uff08\u6839\u56e0-\u7ed3\u8bba-\u5efa\u8bae\uff09',owner:'\u971c\u8273',pct:30,status:'Demo\u4e2d',thisWeek:'\u8bca\u65addemo\u5f00\u53d1\u4e2d\u3002',lastWeek:''},
-    k3b:{id:'k3b',title:'\u65e0\u611fOTA\u5347\u7ea7',owner:'\u654f\u4e1e',pct:25,status:'\u6982\u5ff5\u65b9\u6848',thisWeek:'\u65b9\u6848\u542f\u52a8\u4e2d\u3002',lastWeek:''},
-    k3c:{id:'k3c',title:'\u53ef\u89c6\u5316\u76d1\u63a7\uff08\u62d3\u6251/\u544a\u8b66\uff09',owner:'\u971c\u8273',pct:20,status:'\u6982\u5ff5\u4e2d',thisWeek:'\u62d3\u6251\u6982\u5ff5\u8fdb\u884c\u4e2d\u3002',lastWeek:''},
-    k3d:{id:'k3d',title:'\u5145\u7535\u573a\u7ad9\u8fd0\u7ef4\uff08\u5f00\u7ad9/\u62a4\u822a\uff09',owner:'\u971c\u8273/\u654f\u4e1e',pct:45,status:'\u8bbe\u8ba1\u4e2d',thisWeek:'\u5f00\u7ad9\u9ad8\u4fdd\u771f\u8bbe\u8ba1\u4e2d\u3002',lastWeek:''},
-    k4a:{id:'k4a',title:'\u667a\u80fd\u9500\u552e\u52a9\u624b\uff08\u5bf9\u8bdd/\u63a8\u8350\uff09',owner:'\u738b\u60a6/\u8f66\u5aba\u5aba',pct:35,status:'\u4e00\u7a3f\u8bbe\u8ba1\u4e2d',thisWeek:'\u6309\u89c4\u8303\u4ea4\u4ed8\u4e00\u7a3f\u4e2d\u3002',lastWeek:''},
-    k4b:{id:'k4b',title:'\u9500\u552e\u7ecf\u9a8c\u6c89\u6dc0\uff08\u226510\u540d\u6df1\u8c03\uff09',owner:'\u8f66\u5aba\u5aba',pct:15,status:'\u7b79\u5907\u4e2d',thisWeek:'\u5927\u7eb2\u51c6\u5907\u4e2d\u3002',lastWeek:''},
-    k4c:{id:'k4c',title:'\u5b98\u7f51\u521b\u65b0\uff083D/\u6570\u5b57\u4eba/VR\uff09',owner:'\u9f9a\u51cc',pct:15,status:'\u63a2\u7d22\u4e2d',thisWeek:'VR\u4f9b\u5e94\u5546\u6c9f\u901a\u3002',lastWeek:''}
-  };
-  var struct=[
-    {id:'o1',title:'\u6253\u9020\u201c\u96f6\u8d1f\u62c5\u201d\u7684\u667a\u6167\u80fd\u6e90\u7ba1\u7406\u4f53\u9a8c\uff0c\u5f15\u9886\u884c\u4e1a\u4ea4\u4e92\u8303\u5f0f',krIds:['k1a','k1b','k1c','k1d']},
-    {id:'o2',title:'\u91cd\u5851\u7535\u7ad9\u8fd0\u7ef4\u4f53\u9a8c\uff0c\u9884\u6d4b\u6027\u6280\u672f\u4e0e\u53ef\u89c6\u5316\u8ba9\u8fd0\u7ef4\u66f4\u7b80\u5355\u53ef\u4fe1',krIds:['k2a','k2b','k2c','k2d']},
-    {id:'o3',title:'\u6784\u5efa\u4e3b\u52a8\u8fd0\u7ef4\uff0c\u4ece\u201c\u88ab\u52a8\u54cd\u5e94\u201d\u8f6c\u5411\u201c\u4e3b\u52a8\u9884\u9632\u201d\uff0c\u964d\u4f4e\u6210\u672c',krIds:['k3a','k3b','k3c','k3d']},
-    {id:'o4',title:'\u5b98\u7f51\u5347\u7ea7\u4e3a\u201c\u6570\u667a\u5316\u9500\u552e\u4f5c\u6218\u5e73\u53f0\u201d\uff0c\u9a71\u52a8\u7ebf\u7d22\u589e\u957f',krIds:['k4a','k4b','k4c']}
-  ];
-  var krs2={};for(var id in krs1){krs2[id]=Object.assign({},krs1[id],{lastWeek:krs1[id].thisWeek,thisWeek:''})}
-  krs2.k1a.pct=45;krs2.k1a.thisWeek='\u7535\u8d39\u8bc6\u522b\u5df2\u5b8c\u6210\u3002\u5168\u65c5\u7a0b\u672c\u5468\u8f93\u51fa\u3002';
-  krs2.k1b.pct=55;krs2.k1b.status='330\u5df2\u4ea4\u4ed8';krs2.k1b.thisWeek='\u8fd1\u7aef\u5df2\u4ea4\u4ed8\u3002VOC\u5206\u5c42\u63a8\u8fdb\u4e2d\u3002';
-  krs2.k1c.pct=40;krs2.k1c.status='\u6838\u5fc3\u7279\u6027\u4ea4\u4ed8\u4e2d';krs2.k1c.thisWeek='\u6b64\u523b/\u7528\u7535\u5efa\u8bae\u5df2\u4ea4\u4ed8\u3002';
-  krs2.k2a.pct=40;krs2.k2a.status='\u65b9\u6848\u5f85\u786e\u8ba4';krs2.k2a.thisWeek='\u65b9\u6848\u5df2\u4fee\u6539\u5b8c\uff0c\u5f85SE\u5b9a\u8303\u56f4\u3002';
-  krs2.k2b.pct=45;krs2.k2b.status='\u5f85\u5185\u90e8\u8bc4\u5ba1';krs2.k2b.thisWeek='\u65b9\u6848\u4fee\u6539\u5b8c\u5f85\u786e\u8ba4\u3002';
-  krs2.k3a.pct=35;krs2.k3a.status='Demo\u5b8c\u6210';krs2.k3a.thisWeek='demo\u5df2\u5b8c\u6210\u3002630\u5f85\u542f\u52a8\u3002';
-  krs2.k3d.pct=50;krs2.k3d.status='330\u6536\u5c3e';krs2.k3d.thisWeek='330\u8f93\u51fa\u4e2d\u3002\u8c03\u7814\u5b8c\u6210\u3002';
-  krs2.k4a.pct=40;krs2.k4a.status='\u4e00\u7a3f\u4ea4\u4ed8';krs2.k4a.thisWeek='\u4e00\u7a3f\u4ea4\u4ed8\u3002\u5bfc\u8d2d\u672c\u6708\u5bf9\u9f50\u3002';
-  krs2.k4b.pct=20;krs2.k4b.status='\u8c03\u7814\u7b79\u5907';krs2.k4b.thisWeek='\u5927\u7eb2\u5c31\u7eea\u3002';
-  return{meta:{weekList:['2026-03-09','2026-03-16']},w1:{struct:JSON.parse(JSON.stringify(struct)),krs:krs1},w2:{struct:JSON.parse(JSON.stringify(struct)),krs:krs2}};
-}
-
-// ── init ──
-async function init(){
-  S.loading=true;S.drawer=null;render();
-  try{
-    var m=await fbGet('okr/meta');
-    if(!m){var seed=makeSeed();m=seed.meta;await fbSet('okr/meta',m);await fbSet('okr/weeks/2026-03-09',seed.w1);await fbSet('okr/weeks/2026-03-16',seed.w2)}
-    m.weekList=fixArr(m.weekList);
-    var mon=thisMon();
-    if(m.weekList.indexOf(mon)===-1){
-      var lastMon=m.weekList[m.weekList.length-1];
-      var lastWd=fixWeekData(await fbGet('okr/weeks/'+lastMon));
-      if(lastWd){var nk={};for(var id in lastWd.krs){nk[id]=Object.assign({},lastWd.krs[id],{lastWeek:lastWd.krs[id].thisWeek||'',thisWeek:''})}
-        await fbSet('okr/weeks/'+mon,{struct:JSON.parse(JSON.stringify(lastWd.struct)),krs:nk});m.weekList.push(mon);await fbSet('okr/meta',m)}
-    }
-    S.meta=m;S.wi=m.weekList.length-1;await loadWeek(m.weekList,S.wi);S.loading=false;render();
-  }catch(e){document.getElementById('root').innerHTML='<div class="app err">\u52a0\u8f7d\u5931\u8d25\uff0c\u8bf7\u68c0\u67e5 Firebase \u914d\u7f6e\u3002<br><br>'+esc(e.message)+'</div>'}
-}
-async function loadWeek(wl,idx){
-  var wd=fixWeekData(await fbGet('okr/weeks/'+wl[idx]));S.wd=wd;
-  if(idx>0){var pwd=fixWeekData(await fbGet('okr/weeks/'+wl[idx-1]));S.prev=pwd?pwd.krs:{}}else{S.prev={}}
-}
-
-function saveDot(st){
-  S.ss=st;var d=document.querySelector('.sd');var t=document.querySelector('.ss-text');
-  if(d)d.className='sd '+st;if(t)t.textContent=st==='saving'?'\u4fdd\u5b58\u4e2d...':st==='saved'?'\u2713 \u5df2\u4fdd\u5b58':''
-}
-function saveWeek(){
-  var mon=S.meta.weekList[S.wi];saveDot('saving');
-  deb('save',function(){fbSet('okr/weeks/'+mon,S.wd).then(function(){saveDot('saved');setTimeout(function(){saveDot('idle')},1000)})});
-}
-
-// ── actions (text edits: no render; structural changes: render) ──
-function sw(idx){if(!S.meta||idx<0||idx>=S.meta.weekList.length)return;S.wi=idx;S.loading=true;render();loadWeek(S.meta.weekList,idx).then(function(){S.loading=false;render()})}
-function ukr(kid,f,v){S.wd.krs[kid][f]=v;saveWeek()}
-function upct(kid,d){var kr=S.wd.krs[kid];kr.pct=Math.max(0,Math.min(100,kr.pct+d));saveWeek();render()}
-function uot(oi,v){S.wd.struct[oi].title=v;saveWeek()}
-function aobj(){var kid=uid();S.wd.krs[kid]={id:kid,title:'',owner:'',pct:0,status:'',thisWeek:'',lastWeek:''};S.wd.struct.push({id:uid(),title:'',krIds:[kid]});saveWeek();render()}
-function robj(oi){if(S.wd.struct.length<=1)return;S.wd.struct.splice(oi,1);saveWeek();render()}
-function akr(oi){var kid=uid();S.wd.krs[kid]={id:kid,title:'',owner:'',pct:0,status:'',thisWeek:'',lastWeek:''};S.wd.struct[oi].krIds.push(kid);saveWeek();render()}
-function rkr(oi,kid){var o=S.wd.struct[oi];if(!o||o.krIds.length<=1)return;o.krIds=o.krIds.filter(function(k){return k!==kid});saveWeek();render()}
-
-// ── drag: ONLY grip handle is draggable, not the whole row ──
-var DT='',DI=-1,dragEl=null;
-function ds(e,t,i){
-  DT=t;DI=i;dragEl=e.target.closest('.oh,.kr');
-  e.dataTransfer.effectAllowed='move';
-  if(dragEl)dragEl.classList.add('dragging');
-}
-function de(e){if(dragEl){dragEl.classList.remove('dragging');dragEl=null}}
-function dov(e){e.preventDefault();e.currentTarget.classList.add('drag-over')}
-function dl(e){e.currentTarget.classList.remove('drag-over')}
-function ddrop(e,t,i,oi){
-  e.preventDefault();e.currentTarget.classList.remove('drag-over');
-  if(t!==DT||DI===i)return;
-  if(t==='obj'){S.wd.struct=moveItem(S.wd.struct,DI,i)}
-  else if(t==='kr'&&oi!==undefined){S.wd.struct[oi].krIds=moveItem(S.wd.struct[oi].krIds,DI,i)}
-  saveWeek();render();
-}
-
-// ── history ──
-async function openHist(kid,title){
-  S.drawer={title:title,items:null};render();var items=[];
-  for(var i=S.meta.weekList.length-1;i>=0;i--){var mon=S.meta.weekList[i];var wd=fixWeekData(await fbGet('okr/weeks/'+mon));if(wd&&wd.krs&&wd.krs[kid]){var k=wd.krs[kid];items.push({label:wkLabel(mon),pct:k.pct,status:k.status,tw:k.thisWeek})}}
-  S.drawer.items=items;render();
-}
-function closeHist(){S.drawer=null;render()}
-
-// ── render ──
-function render(){
-  var root=document.getElementById('root');
-  if(S.loading||!S.meta||!S.wd){root.innerHTML='<div class="app loading">Loading...</div>';return}
-  var m=S.meta,wd=S.wd,wi=S.wi,curMon=m.weekList[wi],isLast=wi===m.weekList.length-1,struct=wd.struct,krs=wd.krs;
-
-  var h='<div class="app"><header><h1>2026 \u56e2\u961f\u91cd\u70b9\u5de5\u4f5c</h1>';
-  h+='<div class="hr"><div class="sd '+S.ss+'"></div><span class="ss-text" style="min-width:50px">'+(S.ss==='saving'?'\u4fdd\u5b58\u4e2d...':S.ss==='saved'?'\u2713 \u5df2\u4fdd\u5b58':'')+'</span>';
-  h+='<button onclick="init()">\u5237\u65b0</button></div></header>';
-  h+='<div class="wn"><button class="ar '+(wi<=0?'off':'')+'" onclick="sw('+(wi-1)+')">\u2039</button>';
-  h+='<div class="wl">'+wkLabel(curMon)+(isLast?'<span class="ws">\u5f53\u524d</span>':'')+'</div>';
-  h+='<button class="ar '+(isLast?'off':'')+'" onclick="sw('+(wi+1)+')">\u203a</button>';
-  h+='<span style="font-size:12px;color:var(--gray3);margin:0 12px">|</span><span style="font-size:12px;color:var(--gray4)">'+m.weekList.length+' \u5468</span></div>';
-
-  struct.forEach(function(obj,oi){
-    var avg=0,krIds=obj.krIds||[];
-    krIds.forEach(function(kid){if(krs[kid])avg+=krs[kid].pct||0});
-    avg=krIds.length?Math.round(avg/krIds.length):0;
-
-    // Objective header — grip handle is draggable, row is drop target
-    h+='<div class="ob"><div class="oh" ondragover="dov(event)" ondragleave="dl(event)" ondrop="ddrop(event,\'obj\','+oi+')">';
-    h+='<span class="og" draggable="true" ondragstart="ds(event,\'obj\','+oi+')" ondragend="de(event)">\u2261</span>';
-    h+='<span class="on">'+String(oi+1).padStart(2,'0')+'</span>';
-    h+='<input class="ei t" value="'+esc(obj.title)+'" placeholder="\u91cd\u70b9\u5de5\u4f5c\u76ee\u6807" oninput="uot('+oi+',this.value)" onkeydown="ek(event)">';
-    h+='<span class="oa">'+avg+'%</span><button class="od" onclick="robj('+oi+')" title="\u5220\u9664">\u00d7</button></div><div class="kl">';
-
-    krIds.forEach(function(kid,ki){
-      var kr=krs[kid];if(!kr)return;var pk=S.prev[kid];
-      var delta=pk?(kr.pct-pk.pct):null;var dc=delta>0?'u':delta<0?'d':'z';
-
-      // KR row — grip handle is draggable, row is drop target
-      h+='<div class="kr" ondragover="dov(event)" ondragleave="dl(event)" ondrop="ddrop(event,\'kr\','+ki+','+oi+')">';
-      h+='<span class="kg" draggable="true" ondragstart="ds(event,\'kr\','+ki+')" ondragend="de(event)">\u2261</span>';
-      h+='<div style="display:flex;flex-direction:column;gap:4px"><div class="kh">';
-      h+='<input class="ei kn" value="'+esc(kr.title)+'" placeholder="\u5173\u952e\u4efb\u52a1" oninput="ukr(\''+kid+'\',\'title\',this.value)" onkeydown="ek(event)">';
-      h+='<input class="ei ow" value="'+esc(kr.owner||'')+'" placeholder="\u8d23\u4efb\u4eba" oninput="ukr(\''+kid+'\',\'owner\',this.value)" onkeydown="ek(event)"></div>';
-      h+='<div class="pl">\u672c\u5468\u8fdb\u5c55</div><textarea class="ta" placeholder="\u672c\u5468\u505a\u4e86\u4ec0\u4e48..." oninput="ukr(\''+kid+'\',\'thisWeek\',this.value);ah(this)" onfocus="ah(this)" rows="1">'+esc(kr.thisWeek||'')+'</textarea>';
-      h+='<div class="pl">\u4e0a\u5468\u8fdb\u5c55</div><textarea class="ta lw" placeholder="\u4e0a\u5468\uff08\u81ea\u52a8\u7ee7\u627f\uff09" oninput="ukr(\''+kid+'\',\'lastWeek\',this.value);ah(this)" onfocus="ah(this)" rows="1">'+esc(kr.lastWeek||'')+'</textarea>';
-      h+='<button class="hl" onclick="openHist(\''+kid+'\',\''+esc(kr.title)+'\')">\u67e5\u770b\u5386\u53f2</button></div>';
-      h+='<div class="pc"><div class="pp"><button class="pb" style="border-radius:var(--radius-sm) 0 0 var(--radius-sm)" onclick="upct(\''+kid+'\',-5)">\u2212</button>';
-      h+='<span class="pv">'+kr.pct+'</span><button class="pb" style="border-radius:0 var(--radius-sm) var(--radius-sm) 0" onclick="upct(\''+kid+'\',5)">+</button><span class="pu">%</span></div>';
-      h+='<div class="br"><div class="bf" style="width:'+kr.pct+'%"></div>';
-      if(pk)h+='<div class="bp" style="width:'+pk.pct+'%"></div>';
-      h+='</div>';
-      if(delta!==null)h+='<span class="dt '+dc+'">'+(delta>0?'+'+delta:delta===0?'\u2013':delta)+'</span>';
-      h+='<input class="ei st" value="'+esc(kr.status||'')+'" placeholder="\u72b6\u6001" oninput="ukr(\''+kid+'\',\'status\',this.value)" onkeydown="ek(event)"></div>';
-      h+='<div class="km"><button onclick="rkr('+oi+',\''+kid+'\')" title="\u5220\u9664">\u00d7</button></div></div>';
-    });
-    h+='<button class="ab" style="margin-top:10px" onclick="akr('+oi+')">+ \u6dfb\u52a0\u5173\u952e\u4efb\u52a1</button></div></div>';
-    if(oi<struct.length-1)h+='<hr class="dv">';
-  });
-
-  h+='<button class="ab" style="margin-left:80px" onclick="aobj()">+ \u6dfb\u52a0\u91cd\u70b9\u5de5\u4f5c</button>';
-  h+='<div class="ft">\u62d6\u62fd \u2261 \u8c03\u6574\u987a\u5e8f \u00b7 \u70b9\u51fb\u7f16\u8f91 \u00b7 Enter \u5b8c\u6210 \u00b7 \u00b1 \u8c03\u8fdb\u5ea6 \u00b7 \u2039\u203a \u5207\u6362\u5468 \u00b7 \u6bcf\u5468\u4e00\u81ea\u52a8\u65b0\u7248\u672c \u00b7 \u6570\u636e\u81ea\u52a8\u4fdd\u5b58</div></div>';
-
-  if(S.drawer){
-    h+='<div class="do" onclick="closeHist()"></div><div class="dr"><button class="dc" onclick="closeHist()">\u00d7</button><h2>'+esc(S.drawer.title)+'</h2>';
-    if(S.drawer.items){
-      if(!S.drawer.items.length)h+='<div style="color:var(--gray4);font-size:13px">\u6682\u65e0\u5386\u53f2</div>';
-      S.drawer.items.forEach(function(x){h+='<div class="hw"><div style="display:flex;justify-content:space-between"><span class="hd">'+x.label+'</span><span class="hp">'+x.pct+'%</span></div><div class="hs">'+esc(x.status||'')+'</div>';if(x.tw)h+='<div class="ht">'+esc(x.tw)+'</div>';h+='</div>'});
-    }else{h+='<div style="color:var(--gray4);font-size:13px">Loading...</div>'}
-    h+='</div>';
-  }
-  root.innerHTML=h;
-  root.querySelectorAll('textarea').forEach(function(el){ah(el)});
-}
-
-init();
-</script>
+    <footer>
+      部署时上传整个文件夹即可。若只需要静态高层汇报页，上传 index.html、executive-roadmap.html 和 data/ 目录即可。
+    </footer>
+  </main>
 </body>
 </html>
